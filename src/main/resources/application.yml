@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: midas-core
+
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    generate-unique-name: false
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: midas-core-group
+      auto-offset-reset: earliest
+
+general:
+  kafka-topic: transactions
