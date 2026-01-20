@@ -19,42 +19,37 @@ public class TransactionService {
     }
 
     public void processTransaction(Transaction transaction) {
-        // Fetch sender and recipient from DB
+
         Optional<UserRecord> senderOpt = databaseConduit.findUserById(transaction.getSenderId());
         Optional<UserRecord> recipientOpt = databaseConduit.findUserById(transaction.getRecipientId());
 
         if (senderOpt.isEmpty() || recipientOpt.isEmpty()) {
-            System.out.println("❌ Invalid sender or recipient, skipping transaction.");
-            return; // invalid sender/recipient
+            System.out.println(" Invalid sender or recipient, skipping transaction.");
+            return;
         }
 
         UserRecord sender = senderOpt.get();
         UserRecord recipient = recipientOpt.get();
 
-        // Check sender balance
         if (sender.getBalance() < transaction.getAmount()) {
-            System.out.println("❌ Sender balance insufficient, skipping transaction.");
-            return; // insufficient funds
+            System.out.println(" Sender balance insufficient, skipping transaction.");
+            return;
         }
 
-        // Process transaction
         sender.withdraw(transaction.getAmount());
         recipient.deposit(transaction.getAmount());
 
-        // Save updated user records
         databaseConduit.save(sender);
         databaseConduit.save(recipient);
 
-        // Save transaction record
         TransactionRecord record = new TransactionRecord();
         record.setSender(sender);
         record.setRecipient(recipient);
         record.setAmount(transaction.getAmount());
         databaseConduit.save(record);
 
-        System.out.println("✅ Transaction processed: " + transaction);
+        System.out.println("Transaction processed: " + transaction);
 
-        // 🔹 Print Waldorf balance
         if (sender.getUsername().equalsIgnoreCase("waldorf")) {
             System.out.println("Waldorf balance (sender): " + Math.floor(sender.getBalance()));
         }

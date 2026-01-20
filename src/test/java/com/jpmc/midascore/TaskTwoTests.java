@@ -10,7 +10,7 @@ import org.springframework.test.annotation.DirtiesContext;
 
 @SpringBootTest
 @DirtiesContext
-@EmbeddedKafka(partitions = 1, brokerProperties = {"listeners=PLAINTEXT://localhost:9092", "port=9092"})
+@EmbeddedKafka(partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
 class TaskTwoTests {
     static final Logger logger = LoggerFactory.getLogger(TaskTwoTests.class);
 
@@ -28,12 +28,11 @@ class TaskTwoTests {
             kafkaProducer.send(transactionLine);
         }
 
-        // TEMP: finite loop instead of infinite to allow Maven to finish test
         for (int i = 0; i < 3; i++) {
             Thread.sleep(1000);
             logger.info("Waiting for transactions...");
         }
 
-        logger.info("✅ TaskTwoTests completed successfully");
+        logger.info(" TaskTwoTests completed successfully");
     }
 }

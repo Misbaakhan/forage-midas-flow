@@ -31,7 +31,6 @@ public class Transaction {
         return "Transaction {senderId=" + senderId + ", recipientId=" + recipientId + ", amount=" + amount + "}";
     }
 
-    // ✅ Works now because UserRecord has withdraw/deposit
     public boolean processTransaction(UserRecord sender, UserRecord recipient) {
         if (sender.withdraw(amount)) {
             recipient.deposit(amount);

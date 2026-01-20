@@ -8,6 +8,6 @@ public class TestController {
 
     @GetMapping("/")
     public String home() {
-        return "✅ Midas Core Application is Running Successfully!";
+        return "Midas Core Application is Running Successfully!";
     }
 }

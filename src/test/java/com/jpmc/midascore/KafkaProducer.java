@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 public class KafkaProducer {
 
     public void send(String message) {
-        // Just print message to simulate sending
-        System.out.println("✅ Sending message to Kafka: " + message);
+        
+        System.out.println("Sending message to Kafka: " + message);
     }
 }

@@ -31,7 +31,6 @@ public class UserRecord {
     public double getBalance() { return balance; }
     public void setBalance(double balance) { this.balance = balance; }
 
-    // ✅ Add these for transaction processing
     public boolean withdraw(double amount) {
         if (balance >= amount) {
             balance -= amount;

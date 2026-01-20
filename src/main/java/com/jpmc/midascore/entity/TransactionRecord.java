@@ -17,7 +17,7 @@ public class TransactionRecord {
     private double amount;
     private double incentive;
 
-    // ✅ Add these for TransactionService compatibility
+
     private String senderName;
     private String recipientName;
 
@@ -63,7 +63,7 @@ public class TransactionRecord {
         this.incentive = incentive;
     }
 
-    // ✅ Added for compatibility
+    
     public void setSender(UserRecord sender) {
         this.senderId = sender.getId();
         this.senderName = sender.getUsername();

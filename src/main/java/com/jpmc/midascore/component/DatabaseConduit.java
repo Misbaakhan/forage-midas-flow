@@ -45,7 +45,7 @@ public class DatabaseConduit {
                     userRepository.save(recipient);
 
                     if ("wilbur".equalsIgnoreCase(recipient.getUsername())) {
-                        System.out.println("💰 Wilbur's balance: " + recipient.getBalance());
+                        System.out.println("Wilbur's balance: " + recipient.getBalance());
                     }
                 });
 
@@ -54,7 +54,7 @@ public class DatabaseConduit {
             }
 
         } catch (Exception e) {
-            System.out.println("⚠️ Incentive API error: " + e.getMessage());
+            System.out.println(" Incentive API error: " + e.getMessage());
         }
     }
 
